@@ -30,7 +30,7 @@ def measure(config):
     overview = {"host": config.get("host") or socket.gethostname(), "sampledAt": now, "volumes": volumes}
     if config.get("backupTimestampFile"):
         try:
-            backup_at = int(Path(config["backupTimestampFile"]).read_text(encoding="utf-8").strip())
+            backup_at = int(Path(config["backupTimestampFile"]).read_text(encoding="utf-8-sig").strip())
             if 0 < backup_at <= now:
                 overview["lastBackupAt"] = backup_at
         except (OSError, ValueError):
@@ -69,7 +69,7 @@ def main():
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    overview, shards = measure(json.loads(args.config.read_text(encoding="utf-8")))
+    overview, shards = measure(json.loads(args.config.read_text(encoding="utf-8-sig")))
     publish(args.output, "storage.json", overview)
     publish(args.output, "server-storage.json", shards)
 
