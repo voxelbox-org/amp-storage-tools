@@ -14,7 +14,7 @@ def capacity(path):
     stat = os.statvfs(path)
     return {
         "usedBytes": (stat.f_blocks - stat.f_bfree) * stat.f_frsize,
-        "totalBytes": (stat.f_blocks - stat.f_bfree + stat.f_bavail) * stat.f_frsize,
+        "totalBytes": stat.f_blocks * stat.f_frsize,
     }
 
 
